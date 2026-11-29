@@ -1,0 +1,12 @@
+services:
+  hub:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file: .env          # secrets stay out of the image
+    volumes:
+      - hub-data:/data      # database survives rebuilds
+    restart: unless-stopped
+
+volumes:
+  hub-data:
