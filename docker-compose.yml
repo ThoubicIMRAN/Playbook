@@ -1,11 +1,13 @@
 services:
   hub:
+    # `docker compose up -d` pulls the published image; add `--build` to build from this folder instead.
+    image: ghcr.io/thoubicimran/playbook:latest
     build: .
     ports:
       - "8080:8080"
     env_file: .env          # secrets stay out of the image
     volumes:
-      - hub-data:/data      # database survives rebuilds
+      - hub-data:/data      # database survives upgrades
     restart: unless-stopped
 
 volumes:
